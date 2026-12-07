@@ -1,0 +1,52 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #0f1220; color: #e8eaf2; line-height: 1.5;
+}
+header, main, footer { max-width: 960px; margin: 0 auto; padding: 1rem; }
+h1 { margin: 0.2rem 0; font-size: 1.8rem; }
+h2 { margin-top: 0; font-size: 1.2rem; }
+a { color: #8ab4ff; }
+.card {
+  background: #181c30; border: 1px solid #2a2f4a; border-radius: 12px;
+  padding: 1rem 1.2rem; margin-bottom: 1rem;
+}
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin: 0.5rem 0; }
+.grow { flex: 1; }
+button {
+  background: #3b82f6; color: #fff; border: 0; border-radius: 8px;
+  padding: 0.5rem 0.9rem; font-size: 0.95rem; cursor: pointer;
+}
+button:disabled { background: #3a3f5c; color: #9aa0b5; cursor: not-allowed; }
+button:hover:not(:disabled) { background: #2563eb; }
+input {
+  background: #0f1220; color: #e8eaf2; border: 1px solid #2a2f4a;
+  border-radius: 6px; padding: 0.45rem 0.6rem; font-family: ui-monospace, monospace;
+}
+label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+.status { padding: 0.5rem 0.75rem; border-radius: 8px; background: #232842; }
+.status.ok { border-left: 4px solid #22c55e; }
+.status.bad { border-left: 4px solid #ef4444; }
+.note, .muted { color: #9aa0b5; font-size: 0.9rem; }
+.collection {
+  background: #0f1220; border: 1px solid #2a2f4a; border-radius: 8px;
+  padding: 0.5rem 0.8rem; margin: 0.5rem 0;
+}
+.collection h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.collection ul { margin: 0; padding-left: 1.2rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #2a2f4a; }
+td.hex { font-family: ui-monospace, monospace; word-break: break-all; }
+footer { text-align: center; color: #9aa0b5; font-size: 0.85rem; }
+@media (prefers-color-scheme: light) {
+  body { background: #f4f5fa; color: #1a1d2e; }
+  .card { background: #fff; border-color: #dfe2ef; }
+  .status { background: #eef1fb; }
+  input { background: #fff; color: #1a1d2e; border-color: #c9cede; }
+  .collection { background: #f4f5fa; border-color: #dfe2ef; }
+  th, td { border-bottom-color: #e3e6f0; }
+  a { color: #1d4ed8; }
+  .note, .muted { color: #5b6178; }
+}
