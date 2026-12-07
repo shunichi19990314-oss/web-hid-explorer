@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web HID Explorer — browser HID device debugger</title>
+<meta name="description" content="Inspect HID devices, stream live input reports and send output/feature reports from your browser. No install, no drivers.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🎮 Web HID Explorer</h1>
+  <p>Browser-based HID device explorer &amp; report debugger. Inspect collections, stream live
+  input reports, and send output / feature reports — no drivers, no install, nothing leaves your browser.</p>
+  <p class="note">Requires Chrome / Edge 89+ on desktop (WebHID). Served over HTTPS or localhost.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Device</h2>
+    <p id="status" class="status">Loading…</p>
+    <div class="row">
+      <button id="connectBtn">Connect device…</button>
+      <button id="grantedBtn">Reconnect granted device</button>
+      <button id="disconnectBtn" disabled>Disconnect</button>
+    </div>
+    <p><strong id="deviceName">No device connected</strong><br><span id="deviceMeta"></span></p>
+    <div id="collections"></div>
+  </section>
+
+  <section class="card">
+    <h2>Send report</h2>
+    <div id="sendBox" hidden>
+      <div class="row">
+        <label>Report ID <input id="reportId" type="number" min="0" max="255" value="0"></label>
+        <label class="grow">Data (hex) <input id="reportData" type="text" value="01 02 03" spellcheck="false"></label>
+      </div>
+      <div class="row">
+        <button id="sendOutputBtn">Send output report</button>
+        <button id="sendFeatureBtn">Send feature report</button>
+        <button id="recvFeatureBtn">Receive feature report</button>
+      </div>
+      <p class="note">Hex bytes separated by spaces, dashes or nothing — e.g. <code>01 02 03</code> or <code>010203</code>.</p>
+    </div>
+    <p id="sendHint" class="note">Connect a device to enable sending.</p>
+  </section>
+
+  <section class="card">
+    <h2>Simulator (no hardware needed)</h2>
+    <div class="row">
+      <button id="simBtn">Start simulator</button>
+      <span id="simStatus"></span>
+    </div>
+    <p class="note">Emulates a virtual gamepad emitting input report #1 every 200 ms
+    (buttons, X, Y, counter) so you can try the log, filters and export without a device.</p>
+  </section>
+
+  <section class="card">
+    <h2>Input report log <span id="logCount" class="muted">0 entries</span></h2>
+    <div class="row">
+      <button id="pauseBtn">Pause log</button>
+      <button id="clearBtn">Clear</button>
+      <button id="exportJsonBtn">Export JSON</button>
+      <button id="exportCsvBtn">Export CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Time</th><th>Device</th><th>Report</th><th>Len</th><th>Data (hex)</th></tr></thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What is this for?</h2>
+    <ul>
+      <li><strong>Firmware debugging</strong> — watch what your custom HID device actually sends, byte by byte.</li>
+      <li><strong>Reverse engineering</strong> — capture reports from macro pads, flight sticks, foot pedals or stream-deck-style grids the Gamepad API cannot map.</li>
+      <li><strong>Learning WebHID</strong> — the simulator shows the report flow without any hardware.</li>
+    </ul>
+    <p class="note">Privacy: device access needs your explicit consent in the browser picker, and all
+    data stays on this page. See <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebHID_API">MDN — WebHID API</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>MIT License · <a href="https://github.com/shunichi19990314-oss/web-hid-explorer">github.com/shunichi19990314-oss/web-hid-explorer</a></p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
